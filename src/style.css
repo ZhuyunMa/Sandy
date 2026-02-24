@@ -1,0 +1,172 @@
+/* ============================
+   Animated Flows - Base Styles
+   ============================ */
+
+/* 所有流线的通用样式 */
+.af-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100px;     /* JS 会覆盖 */
+  height: 4px;      /* JS 会覆盖 */
+  border-radius: 2px;
+  pointer-events: none;
+
+  background-color: currentColor;
+
+  /* 行军蚂蚁虚线效果 */
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.0) 0px,
+    rgba(255,255,255,0.0) 10px,
+    rgba(255,255,255,0.70) 10px,
+    rgba(255,255,255,0.70) 20px
+  );
+
+  background-size: 40px 100%;
+  background-repeat: repeat-x;
+
+  /* 默认：单向流动（from → to） */
+  animation: af-flow 1.0s linear infinite;
+}
+
+/* ============================
+   颜色定义
+   ============================ */
+
+/* 出口：Berry 橙色 #DF6B35 */
+.af-line.af-export {
+  color: #DF6B35;
+}
+
+/* 进口：Patina 蓝色 #5E8FD0 */
+.af-line.af-import {
+  color: #5E8FD0;
+}
+
+/* Merge：既有 import 又有 export = 混合色 */
+.af-line.af-both {
+  color: #9F7D83 !important;
+
+  /* 覆盖默认动画 → 来回流动 */
+  animation: af-flow-both 1.0s linear infinite;
+}
+
+/* ============================
+   动画定义
+   ============================ */
+
+/* 默认动画：单向流动 */
+@keyframes af-flow {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -40px 0;
+  }
+}
+
+/* Merge 用的动画：来回流动 */
+@keyframes af-flow-both {
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: -40px 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* ============================
+   Overlay 容器
+   ============================ */
+
+.af-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* SPEI 滑块：原生 range，保证可拖动 */
+.af-spei-slider-wrap {
+  touch-action: none;
+  pointer-events: auto;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* ============================
+   Flow display mode panel
+   (See observed flows / See simulated flows)
+   ============================ */
+
+/* 固定在视口左上角空白处，再往右 1.5 个位置 */
+.af-flow-mode-panel {
+  position: fixed;
+  top: 12px;
+  left: 210px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 99999;
+  pointer-events: auto;
+  isolation: isolate;
+}
+
+.af-flow-mode-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.af-flow-mode-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.af-flow-mode-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #444;
+  background: transparent;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.af-flow-mode-option:hover {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: #bbb;
+}
+
+.af-flow-mode-option--active {
+  background: rgba(94, 143, 208, 0.15);
+  border-color: #5E8FD0;
+  color: #2c5282;
+  font-weight: 600;
+}
+
+.af-flow-mode-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.af-flow-mode-icon svg {
+  display: block;
+}
